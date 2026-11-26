@@ -4,4 +4,4 @@ const nextConfig = {
   partialPrefetching: true,
 };
 
-export default nextConfig
+export default nextConfig;
