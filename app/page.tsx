@@ -1,69 +1,133 @@
-import Image from "next/image";
+import Image from 'next/image';
+import { FaWhatsapp, FaCoffee, FaWifi, FaHandsHelping, FaPercent } from 'react-icons/fa';
+
+// Konfigurasi WhatsApp
+const WA_NUMBER = '6281234567890'; 
+const WA_MESSAGE = encodeURIComponent('Halo Kopi Senja, saya ingin memesan atau bertanya tentang menu.');
+const WA_LINK = `https://wa.me/${WA_NUMBER}?text=${WA_MESSAGE}`;
+
+// Data Produk
+const products = [
+  {
+    name: 'Es Kopi Susu Senja',
+    price: 'Rp 25.000',
+    desc: 'Espresso, susu segar, dan gula aren cair yang manisnya pas.',
+    image: '/images/kopisusu.jpg',
+  },
+  {
+    name: 'Double Espresso',
+    price: 'Rp 22.000',
+    desc: 'Ekstraksi biji kopi lokal pilihan, murni dan kuat untuk menemani fokus Anda.',
+    image: '/images/kopi-ekspreso.jpeg', 
+  },
+  {
+    name: 'Manual Brew',
+    price: 'Rp 30.000',
+    desc: 'Seduhan kopi hitam dingin yang menyegarkan dan menghilangkan kantuk.',
+    image: '/images/manualbrew.jpg',
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+    <>
+      {/* Navbar Glassmorphism */}
+      <header className="navbar">
+        <div className="container nav-container">
+          <a href="#" className="logo">
+            <FaCoffee className="logo-icon" /> Kopi Senja
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          <nav className="nav-links">
+            <a href="#tentang">Fasilitas</a>
+            <a href="#produk">Menu</a>
+            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn-nav">
+              <FaWhatsapp size={18} className="icon-inline" />
+              <span>Hubungi Kami</span>
+            </a>
+          </nav>
         </div>
-      </main>
-    </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="hero">
+        <div className="container hero-container">
+          <div className="hero-text">
+            <span className="hero-subtitle">GOOD COFFEE. GOOD DAY.</span>
+            <h1>
+              Elevate<br />
+              Your <span className="italic">Coffee</span><br />
+              Experience
+            </h1>
+            <p>Biji kopi lokal pilihan, diseduh dengan hati. Temukan ketenangan dan cita rasa terbaik di setiap tegukan.</p>
+            <a href="#produk" className="btn-primary">
+              Pesan Sekarang
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION FASILITAS */}
+      <section id="tentang" className="features-section">
+        <div className="container">
+          <div className="features-grid">
+            
+            {/* Card 1: WiFi */}
+            <div className="feature-card">
+              <div className="feature-icon"><FaWifi /></div>
+              <h3>Free High-Speed WiFi</h3>
+              <p>Koneksi internet cepat untuk menemani produktivitas atau sekadar bersantai menikmati kopi.</p>
+            </div>
+
+            {/* Card 2: Pelayanan */}
+            <div className="feature-card">
+              <div className="feature-icon"><FaHandsHelping /></div>
+              <h3>Pelayanan Sepenuh Hati</h3>
+              <p>Tim barista kami siap menyambut dan menyajikan cangkir terbaik dengan keramahan khas Kopi Senja.</p>
+            </div>
+
+            {/* Card 3: Diskon */}
+            <div className="feature-card">
+              <div className="feature-icon"><FaPercent /></div>
+              <h3>Diskon 10% Member</h3>
+              <p>Nikmati potongan harga spesial untuk setiap pembelian menu favorit Anda menggunakan kartu member.</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Produk Section */}
+      <section id="produk" className="section section-alt">
+        <div className="container">
+          <h2 className="section-title">Menu Favorit Kami</h2>
+          <div className="product-grid">
+            {products.map((p) => (
+              <div key={p.name} className="product-card">
+                <div className="product-image-wrapper">
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    width={400}
+                    height={300}
+                    className="product-image"
+                  />
+                </div>
+                <h3>{p.name}</h3>
+                <p className="price">{p.price}</p>
+                <p className="desc">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer id="kontak" className="footer">
+        <div className="container">
+          <p>&copy; 2026 Kopi Senja. Semua hak dilindungi.</p>
+          <p>Jl. Senja Indah No. 10, Jakarta | Buka: 10:00 - 22:00</p>
+        </div>
+      </footer>
+    </>
   );
 }

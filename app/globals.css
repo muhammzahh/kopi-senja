@@ -1,26 +1,403 @@
-@import "tailwindcss";
-
+/* app/globals.css */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #d4a373; /* Warna emas/copper untuk aksen */
+  --bg: #121212;      /* Background dark */
+  --text: #e0e0e0;    /* Warna teks terang */
+  --white: #ffffff;
+  --glass-bg: rgba(20, 20, 20, 0.4); /* Warna kaca navbar */
+  --glass-border: rgba(255, 255, 255, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-body), 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   NAVBAR GLASSMORPHISM
+   ========================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.2rem 0;
+  z-index: 1000;
+  
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-heading), serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 1px;
+}
+
+.logo-icon {
+  color: var(--primary);
+  font-size: 1.8rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links a {
+  margin-left: 2.5rem;
+  text-decoration: none;
+  color: #ccc;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-links a:hover {
+  color: var(--white);
+}
+
+.btn-nav {
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--primary) !important;
+  padding: 0.6rem 1.5rem;
+  border-radius: 4px; 
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-nav:hover {
+  background: var(--primary);
+  color: var(--bg) !important;
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero {
+  background-image: url('/images/kedai-kopi.png');
+  background-size: cover; 
+  background-position: center; 
+  background-repeat: no-repeat;
+  position: relative;
+  min-height: 100vh; 
+  display: flex;
+  align-items: center;
+  padding-top: 80px; 
+  padding-bottom: 150px; 
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(18, 18, 18, 0.95) 0%, rgba(18, 18, 18, 0.7) 50%, rgba(18, 18, 18, 0.2) 100%);
+  z-index: 1;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2; 
+  width: 100%;
+}
+
+.hero-text {
+  max-width: 650px;
+}
+
+.hero-subtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.hero-subtitle::before {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background-color: var(--primary);
+  margin-right: 15px;
+}
+
+.hero-text h1 {
+  font-family: var(--font-heading), serif;
+  font-size: 5.5rem; 
+  line-height: 1.05; 
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.hero-text h1 .italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.hero-text p {
+  font-size: 1.15rem;
+  color: #aaa;
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+  max-width: 80%;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: var(--primary);
+  color: #121212;
+  padding: 1rem 2.5rem;
+  border-radius: 4px; 
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #e8c09e;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   SECTION LAINNYA
+   ========================================= */
+.section {
+  padding: 6rem 0;
+  background: var(--bg);
+}
+
+.section-alt {
+  background: #181818; 
+}
+
+.section-title {
+  text-align: center;
+  font-family: var(--font-heading), serif;
+  font-size: 2.8rem;
+  margin-bottom: 3rem;
+  color: var(--white);
+}
+
+/* =========================================
+   FASILITAS SECTION
+   ========================================= */
+.features-section {
+  position: relative;
+  z-index: 10;
+  margin-top: -80px; 
+  padding-bottom: 7rem; 
+  background: transparent;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem; 
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.05); 
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 3rem 2rem; 
+  text-align: center; 
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255, 255, 255, 0.08); 
+  border-color: rgba(212, 163, 115, 0.3); 
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  color: var(--primary); 
+  margin-bottom: 1.5rem; 
+}
+
+.feature-card h3 {
+  font-family: var(--font-heading), serif;
+  font-size: 1.5rem;
+  color: var(--white);
+  margin-bottom: 1rem; 
+  line-height: 1.3;
+}
+
+/* UPDATE: Jarak bawah teks disesuaikan karena link "Selengkapnya" sudah dihapus */
+.feature-card p {
+  font-size: 0.95rem; 
+  color: #b0b0b0;
+  line-height: 1.7; 
+  margin-bottom: 0; 
+}
+
+/* =========================================
+   PRODUK SECTION
+   ========================================= */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+.product-card {
+  background: #1e1e1e;
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+  border-color: rgba(212, 163, 115, 0.3); 
+}
+
+.product-image-wrapper {
+  width: 100%;
+  height: 250px;
+  position: relative;
+  background-color: #333;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card h3 {
+  font-family: var(--font-heading), serif;
+  font-size: 1.5rem;
+  color: var(--white);
+  margin: 1.5rem 0 0.5rem;
+  padding: 0 1rem;
+}
+
+.price {
+  font-weight: 600;
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  padding: 0 1rem;
+}
+
+.desc {
+  padding: 0 1.5rem 2rem;
+  font-size: 0.95rem;
+  color: #888;
+}
+
+/* Footer */
+.footer {
+  background: #0a0a0a;
+  color: #666;
+  text-align: center;
+  padding: 3rem 0;
+  font-size: 0.9rem;
+  border-top: 1px solid #222;
+}
+
+/* =========================================
+   RESPONSIF
+   ========================================= */
+@media (max-width: 992px) {
+  .hero-text h1 {
+    font-size: 4rem;
+  }
+  .hero::before {
+    background: linear-gradient(180deg, rgba(18, 18, 18, 0.8) 0%, rgba(18, 18, 18, 0.95) 100%);
+  }
+  .features-section {
+    margin-top: -50px; 
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: row; 
+  }
+  .nav-links a:not(.btn-nav) {
+    display: none; 
+  }
+  .hero-text h1 {
+    font-size: 3rem;
+  }
+  .hero-text p {
+    max-width: 100%;
+  }
+  .section-title {
+    font-size: 2.2rem;
+  }
+  
+  .features-section {
+    margin-top: 2rem; 
+    padding-bottom: 4rem;
+  }
+  .features-grid {
+    gap: 1.5rem; 
+  }
+  .feature-card {
+    padding: 2rem 1.5rem; 
+  }
 }
